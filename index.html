@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FBI Most Wanted</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="glitch">FBI Most Wanted</h1>
+            <p>Accessing encrypted database... Connected to FBI servers</p>
+        </header>
+        
+        <div class="controls">
+            <button id="all-btn">All Fugitives</button>
+            <button id="terrorism-btn">Terrorism</button>
+            <button id="kidnapping-btn">Kidnapping</button>
+            <button id="homicide-btn">Homicide</button>
+            <button id="robbery-btn">Robbery</button>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Search by name, description...">
+        </div>
+        
+        <div id="loading" class="loading">Downloading data from FBI servers...</div>
+        
+        <div id="wanted-grid" class="grid"></div>
+        
+        <div class="pagination">
+            <button id="prev-btn">Previous</button>
+            <button id="page-1" class="active">1</button>
+            <button id="page-2">2</button>
+            <button id="page-3">3</button>
+            <button id="next-btn">Next</button>
+        </div>
+        
+        <footer>
+            <p>FBI Most Wanted List - Official API | This is a demonstration only</p>
+            <p>Data sourced from https://api.fbi.gov/wanted/v1/list</p>
+        </footer>
+    </div>
+
+    <!-- Detail View -->
+    <div id="detail-view">
+        <div class="detail-container">
+            <button class="close-btn" id="close-detail"><i class="fas fa-times"></i></button>
+            
+            <div class="detail-header">
+                <img id="detail-img" class="detail-image" src="" alt="">
+                <h2 id="detail-title" class="detail-title"></h2>
+                <p id="detail-subtitle" class="detail-subtitle"></p>
+            </div>
+            
+            <div class="detail-content">
+                <div class="detail-column">
+                    <div class="detail-section">
+                        <h3 class="detail-section-title">Personal Details</h3>
+                        <div class="detail-field">
+                            <span class="detail-field-name">Full Name:</span>
+                            <span id="detail-name" class="detail-field-value"></span>
+                        </div>
+                        <div class="detail-field">
+                            <span class="detail-field-name">Sex:</span>
+                            <span id="detail-sex" class="detail-field-value"></span>
+                        </div>
+                        <div class="detail-field">
+                            <span class="detail-field-name">Race:</span>
+                            <span id="detail-race" class="detail-field-value"></span>
+                        </div>
+                        <div class="detail-field">
+                            <span class="detail-field-name">Nationality:</span>
+                            <span id="detail-nationality" class="detail-field-value"></span>
+                        </div>
+                        <div class="detail-field">
+                            <span class="detail-field-name">Date of Birth:</span>
+                            <span id="detail-dob" class="detail-field-value"></span>
+                        </div>
+                        <div class="detail-field">
+                            <span class="detail-field-name">Place of Birth:</span>
+                            <span id="detail-pob" class="detail-field-value"></span>
+                        </div>
+                        <div class="detail-field">
+                            <span class="detail-field-name">Height:</span>
+                            <span id="detail-height" class="detail-field-value"></span>
+                        </div>
+                        <div class="detail-field">
+                            <span class="detail-field-name">Weight:</span>
+                            <span id="detail-weight" class="detail-field-value"></span>
+                        </div>
+                        <div class="detail-field">
+                            <span class="detail-field-name">Eyes:</span>
+                            <span id="detail-eyes" class="detail-field-value"></span>
+                        </div>
+                        <div class="detail-field">
+                            <span class="detail-field-name">Hair:</span>
+                            <span id="detail-hair" class="detail-field-value"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3 class="detail-section-title">Caution</h3>
+                        <div id="detail-warning" class="detail-warning"></div>
+                    </div>
+                </div>
+                
+                <div class="detail-column">
+                    <div class="detail-section">
+                        <h3 class="detail-section-title">Case Details</h3>
+                        <div class="detail-field">
+                            <span class="detail-field-name">Subjects:</span>
+                            <span id="detail-subjects" class="detail-field-value"></span>
+                        </div>
+                        <div class="detail-field">
+                            <span class="detail-field-name">Status:</span>
+                            <span id="detail-status" class="detail-field-value"></span>
+                        </div>
+                        <div class="detail-field">
+                            <span class="detail-field-name">NCIC:</span>
+                            <span id="detail-ncic" class="detail-field-value"></span>
+                        </div>
+                        <div class="detail-field">
+                            <span class="detail-field-name">FBI ID:</span>
+                            <span id="detail-fbi-id" class="detail-field-value"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3 class="detail-section-title">Description</h3>
+                        <p id="detail-description" class="detail-field-value"></p>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3 class="detail-section-title">Additional Images</h3>
+                        <div id="detail-images" class="detail-images"></div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <a id="detail-url" href="#" target="_blank" class="back-btn">View on FBI Website</a>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="back-btn" id="back-btn">Back to List</button>
+        </div>
+    </div>
+
+    <script src="script.js">
+        
+    </script>
+</body>
+</html>
